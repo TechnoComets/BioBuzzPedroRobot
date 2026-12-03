@@ -54,7 +54,7 @@ public final class Config {
 
     // ---------------- Shooter ----------------
     public static final DcMotorSimple.Direction SHOOTER_DIRECTION = DcMotorSimple.Direction.FORWARD;
-    public static final double SHOOTER_POWER = 0.7;
+    public static final double SHOOTER_POWER = 0.6;
     public static final double SHOOTER_OUTTAKE_POWER = -1.0;
 
     // ---------------- Limelight ----------------
