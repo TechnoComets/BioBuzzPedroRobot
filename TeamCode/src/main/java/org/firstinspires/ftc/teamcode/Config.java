@@ -27,7 +27,7 @@ public final class Config {
     public static final DcMotorSimple.Direction BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
 
     // ---------------- TeleOp tuning ----------------
-    public static final double SLOW_MODE_SCALE = 0.4;     // hold left bumper
+    public static final double SLOW_MODE_SCALE = 0.4;     // hold right bumper
     public static final double TRIGGER_DEADZONE = 0.1;
     public static final double AIM_KP = 0.02;              // turn power per degree of Limelight tx (hold X)
     public static final double AIM_MAX_TURN = 0.35;
@@ -49,7 +49,7 @@ public final class Config {
     // ---------------- Transfer ----------------
     // If feed() moves pollen back toward the intake, flip this to REVERSE.
     public static final DcMotorSimple.Direction TRANSFER_DIRECTION = DcMotorSimple.Direction.FORWARD;
-    public static final double TRANSFER_POWER = 0.8;            // moving pollen forward from the intake
+    public static final double TRANSFER_POWER = 1.0;            // moving pollen forward from the intake
     public static final double TRANSFER_REVERSE_POWER = -0.5;   // backing pollen out / clearing a jam
 
     // ---------------- Shooter ----------------

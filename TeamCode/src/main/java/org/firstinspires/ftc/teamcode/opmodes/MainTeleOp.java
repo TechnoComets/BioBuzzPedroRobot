@@ -14,10 +14,10 @@ import org.firstinspires.ftc.teamcode.subsystems.Drive;
  * Gamepad 1 controls
  *   Left stick        drive + strafe
  *   Right stick X     turn
- *   Left bumper       slow mode (hold)
+ *   Right bumper      slow mode (hold)
  *   Right trigger     intake in
  *   Left trigger      intake out (clears jams)
- *   Right bumper      transfer: move pollen forward from the intake (hold)
+ *   Left bumper       transfer: move pollen forward from the intake (hold)
  *   Circle            shooter on / off (holds Config target speed)
  *   Y / Triangle      transfer: reverse (hold, clears jams)
  *   A                 Limelight: AprilTag pipeline
@@ -77,7 +77,7 @@ public class MainTeleOp extends LinearOpMode {
                     turn = Math.max(-Config.AIM_MAX_TURN, Math.min(Config.AIM_MAX_TURN, aimTurn));
                 }
 
-                double scale = gamepad1.left_bumper ? Config.SLOW_MODE_SCALE : 1.0;
+                double scale = gamepad1.right_bumper ? Config.SLOW_MODE_SCALE : 1.0;
                 drive.drive(forward, strafe, turn, scale);
 
                 // ---- Intake ----
@@ -90,7 +90,7 @@ public class MainTeleOp extends LinearOpMode {
                 }
 
                 // ---- Transfer ----
-                if (gamepad1.right_bumper) {
+                if (gamepad1.left_bumper) {
                     robot.transfer.feed();
                 } else if (gamepad1.y) {
                     robot.transfer.reverse();
@@ -104,7 +104,7 @@ public class MainTeleOp extends LinearOpMode {
                 // ----- Shooter ------
                 robot.shooter.update(gamepad1.circle);
                 // ---- Telemetry ----
-                telemetry.addData("Slow mode", gamepad1.left_bumper);
+                telemetry.addData("Slow mode", gamepad1.right_bumper);
                 telemetry.addData("Intake running", robot.intake.isRunning());
                 telemetry.addData("Transfer running", robot.transfer.isRunning());
                 telemetry.addData("Pipeline", robot.vision.getActivePipeline() == Config.PIPELINE_APRILTAG
