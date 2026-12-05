@@ -46,17 +46,14 @@ public class CornerAuto extends BaseAuto {
                 waitMs(SHOOTER_WARMUP_MS),
 
                 // ---- 5 s after path 1 (same time as before): start intake + transfer ----
-                instant(() -> {
-                    robot.intake.run();
-                    robot.transfer.feed();
-                }),
+                // Transfer only feeds while the shooter is at speed, pausing after each shot until it recovers.
+                instant(() -> robot.startShootFeed()),
 
                 // ---- After 3 s of intake + transfer, stop shooter, intake and transfer together ----
                 waitMs(FEED_MS),
                 instant(() -> {
                     robot.shooter.stop();
-                    robot.intake.stop();
-                    robot.transfer.stop();
+                    robot.stopShootFeed(); // stops intake + transfer
                 }),
 
                 // ---- Park ----
@@ -66,8 +63,7 @@ public class CornerAuto extends BaseAuto {
                 instant(() -> {
                     robot.follower.stop(); // cut the drive motors right away
                     robot.shooter.stop();
-                    robot.intake.stop();
-                    robot.transfer.stop();
+                    robot.stopShootFeed(); // stops intake + transfer
                     requestOpModeStop(); // ends the OpMode; BaseAuto then calls robot.stop()
                 })
         );

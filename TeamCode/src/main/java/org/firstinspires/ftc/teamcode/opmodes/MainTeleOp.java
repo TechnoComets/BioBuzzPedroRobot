@@ -6,7 +6,6 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Config;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
-import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 /**
  * The one TeleOp. Like the Autos, it only says WHAT the driver can do; hardware lives in
@@ -15,10 +14,11 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
  * Gamepad 1 controls
  *   Left stick        drive + strafe
  *   Right stick X     turn
- *   Right bumper      slow mode (hold)
+ *   Left bumper       slow mode (hold)
  *   Right trigger     intake in
  *   Left trigger      intake out (clears jams)
- *   Left bumper       transfer: move pollen forward from the intake (hold)
+ *   Right bumper      transfer: move pollen forward from the intake (hold)
+ *   Circle            shooter on / off (holds Config target speed)
  *   Y / Triangle      transfer: reverse (hold, clears jams)
  *   A                 Limelight: AprilTag pipeline
  *   B                 Limelight: color pipeline
@@ -33,8 +33,6 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
  */
 @TeleOp(name = "Main TeleOp", group = "TeleOp")
 public class MainTeleOp extends LinearOpMode {
-    private Shooter shooter;
-
     @Override
     public void runOpMode() {
         Robot robot = new Robot(hardwareMap);
@@ -49,7 +47,6 @@ public class MainTeleOp extends LinearOpMode {
         telemetry.addData("Shooter Right found", robot.shooterServos.isRightAvailable());
         telemetry.addLine("Ready. Press START.");
         telemetry.update();
-        shooter = new Shooter(hardwareMap);
 
         waitForStart();
 
@@ -80,7 +77,7 @@ public class MainTeleOp extends LinearOpMode {
                     turn = Math.max(-Config.AIM_MAX_TURN, Math.min(Config.AIM_MAX_TURN, aimTurn));
                 }
 
-                double scale = gamepad1.right_bumper ? Config.SLOW_MODE_SCALE : 1.0;
+                double scale = gamepad1.left_bumper ? Config.SLOW_MODE_SCALE : 1.0;
                 drive.drive(forward, strafe, turn, scale);
 
                 // ---- Intake ----
@@ -93,7 +90,7 @@ public class MainTeleOp extends LinearOpMode {
                 }
 
                 // ---- Transfer ----
-                if (gamepad1.left_bumper) {
+                if (gamepad1.right_bumper) {
                     robot.transfer.feed();
                 } else if (gamepad1.y) {
                     robot.transfer.reverse();
@@ -105,9 +102,9 @@ public class MainTeleOp extends LinearOpMode {
                 robot.shooterServos.handleButtons(gamepad1.dpad_left, gamepad1.dpad_up, gamepad1.dpad_down);
 
                 // ----- Shooter ------
-                shooter.update(gamepad1.circle);
+                robot.shooter.update(gamepad1.circle);
                 // ---- Telemetry ----
-                telemetry.addData("Slow mode", gamepad1.right_bumper);
+                telemetry.addData("Slow mode", gamepad1.left_bumper);
                 telemetry.addData("Intake running", robot.intake.isRunning());
                 telemetry.addData("Transfer running", robot.transfer.isRunning());
                 telemetry.addData("Pipeline", robot.vision.getActivePipeline() == Config.PIPELINE_APRILTAG
@@ -120,7 +117,9 @@ public class MainTeleOp extends LinearOpMode {
                 telemetry.addData("Shooter servos locked", robot.shooterServos.isLocked());
                 telemetry.addData("Shooter servo position", "%.2f", robot.shooterServos.getLockPosition());
                 telemetry.addData("Shooter servo last change", robot.shooterServos.getLastChange());
-                telemetry.addData("Shooter Motor Speed", robot.shooter.getPower());
+                telemetry.addData("Shooter speed (tps)", "%.0f / %.0f",
+                        robot.shooter.getVelocity(), robot.shooter.getTargetVelocity());
+                telemetry.addData("Shooter at speed", robot.shooter.isAtSpeed());
                 telemetry.update();
             }
         } finally {

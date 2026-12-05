@@ -54,17 +54,14 @@ public class FrontAuto extends BaseAuto {
                 waitUntil(() -> warmupTimer.milliseconds() >= SHOOTER_WARMUP_MS),
 
                 // ---- Now start intake + transfer to shoot ----
-                instant(() -> {
-                    robot.intake.run();
-                    robot.transfer.feed();
-                }),
+                // Transfer only feeds while the shooter is at speed, pausing after each shot until it recovers.
+                instant(() -> robot.startShootFeed()),
                 waitMs(SHOOT_MS),
 
                 // ---- Stop shooter, intake and transfer at the same time ----
                 instant(() -> {
                     robot.shooter.stop();
-                    robot.intake.stop();
-                    robot.transfer.stop();
+                    robot.stopShootFeed(); // stops intake + transfer
                 }),
 
                 // ---- Park ----

@@ -27,7 +27,7 @@ public final class Config {
     public static final DcMotorSimple.Direction BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
 
     // ---------------- TeleOp tuning ----------------
-    public static final double SLOW_MODE_SCALE = 0.4;     // hold right bumper
+    public static final double SLOW_MODE_SCALE = 0.4;     // hold left bumper
     public static final double TRIGGER_DEADZONE = 0.1;
     public static final double AIM_KP = 0.02;              // turn power per degree of Limelight tx (hold X)
     public static final double AIM_MAX_TURN = 0.35;
@@ -54,8 +54,26 @@ public final class Config {
 
     // ---------------- Shooter ----------------
     public static final DcMotorSimple.Direction SHOOTER_DIRECTION = DcMotorSimple.Direction.FORWARD;
-    public static final double SHOOTER_POWER = 0.6;
+    // The shooter holds a target SPEED (PIDF velocity control), so it recovers quickly after each shot.
+    // Needs the shooter motor's encoder cable plugged in. Tune by changing these numbers and watching
+    // "Shooter speed (tps)" on the MainTeleOp telemetry.
+    //
+    // Target speed in encoder ticks per second. Leave at 0 to use SHOOTER_POWER x the motor's top speed
+    // (roughly the same speed as the old fixed 60% power). Once tuned, put the real number here.
+    public static final double SHOOTER_TARGET_VELOCITY = 0;
+    public static final double SHOOTER_POWER = 0.55;            // only used while SHOOTER_TARGET_VELOCITY is 0
     public static final double SHOOTER_OUTTAKE_POWER = -1.0;
+
+    // PIDF gains. Leave SHOOTER_KF at 0 to auto-calculate a starting point from the motor type:
+    //   F = 32767 / top speed,  P = 0.1 x F,  I = 0.1 x P,  D = 0
+    // Raise P for faster recovery after a shot; lower it if the speed overshoots or wobbles.
+    public static final double SHOOTER_KP = 0;
+    public static final double SHOOTER_KI = 0;
+    public static final double SHOOTER_KD = 0;
+    public static final double SHOOTER_KF = 0;
+
+    // "At speed" = within this fraction of the target (0.05 = 5%). Shown on TeleOp telemetry.
+    public static final double SHOOTER_AT_SPEED_TOLERANCE = 0.05;
 
     // ---------------- Limelight ----------------
     public static final int PIPELINE_APRILTAG = 0;
@@ -72,7 +90,7 @@ public final class Config {
     public static final boolean SHOOTER_RIGHT_SERVO_REVERSED = true;
     // Servos stay limp until D-pad left is pressed (Auto and TeleOp), then lock and hold here (0.0 to 1.0).
     // Normal servos can't report their angle, so this one number is where "locked" is. Tune it on the robot.
-    public static final double SHOOTER_SERVO_LOCK_POSITION = 0.55;
+    public static final double SHOOTER_SERVO_LOCK_POSITION = 0.75;
     // D-pad up / down moves the locked position by this much per press (servos stay locked).
     // If up moves the wrong way, make this negative.
     public static final double SHOOTER_SERVO_STEP = 0.05;

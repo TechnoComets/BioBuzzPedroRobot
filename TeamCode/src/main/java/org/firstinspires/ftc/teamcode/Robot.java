@@ -26,6 +26,9 @@ public class Robot {
     public final Vision vision;
     public final ShooterServos shooterServos;
 
+    // While true, update() runs the transfer only when the shooter is at speed (see startShootFeed()).
+    private boolean shootFeeding = false;
+
     public Robot(HardwareMap hardwareMap) {
         follower = Constants.create(hardwareMap);
         intake = new Intake(hardwareMap);
@@ -47,10 +50,36 @@ public class Robot {
         follower.update();
         vision.update();
         shooterServos.update();
+
+        if (shootFeeding) {
+            if (shooter.isReadyToFeed()) {
+                transfer.feed();
+            } else {
+                transfer.stop();
+            }
+        }
+    }
+
+    /**
+     * Start shooting (used by the autos): runs the intake, and the transfer feeds pollen whenever
+     * the shooter is at speed. After each shot slows the wheel, the transfer pauses until it recovers.
+     * Needs update() to be called every loop (BaseAuto does this).
+     */
+    public void startShootFeed() {
+        shootFeeding = true;
+        intake.run();
+    }
+
+    /** Stop shooting: stops the intake and transfer (the shooter keeps whatever it was doing). */
+    public void stopShootFeed() {
+        shootFeeding = false;
+        intake.stop();
+        transfer.stop();
     }
 
     /** Call when the OpMode ends. */
     public void stop() {
+        shootFeeding = false;
         intake.stop();
         transfer.stop();
         shooter.stop();
