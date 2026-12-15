@@ -21,8 +21,8 @@ public class CornerAuto extends BaseAuto {
     private CornerPaths paths;
 
     // Timing (milliseconds), measured from the end of path 1
-    private static final double SHOOTER_WARMUP_MS = 5000; // shooter starts right after path 1 and warms up this long
-    private static final double FEED_MS = 3000;           // then intake + transfer run, then all three stop together
+    private static final double SHOOTER_WARMUP_MS = 10000; // shooter starts right after path 1 and warms up this long
+    private static final double FEED_MS = 6000;           // then intake + transfer run, then all three stop together
 
     @Override
     protected void buildPaths() {
