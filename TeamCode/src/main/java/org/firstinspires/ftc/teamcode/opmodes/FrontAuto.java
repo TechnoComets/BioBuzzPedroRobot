@@ -23,8 +23,8 @@ public class FrontAuto extends BaseAuto {
     private FrontPaths paths;
 
     // Timing (milliseconds)
-    private static final double SHOOTER_WARMUP_MS = 5000; // shooter spins this long before intake + transfer start
-    private static final double SHOOT_MS = 3000;          // shooter + intake + transfer all running (3 seconds)
+    private static final double SHOOTER_WARMUP_MS = 6000; // shooter spins this long before intake + transfer start
+    private static final double SHOOT_MS = 7000;          // shooter + intake + transfer all running (3 seconds)
 
     // Counts how long the shooter has been warming up
     private final ElapsedTime warmupTimer = new ElapsedTime();
