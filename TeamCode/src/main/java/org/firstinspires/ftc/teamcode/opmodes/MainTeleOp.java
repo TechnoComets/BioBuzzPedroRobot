@@ -26,6 +26,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Drive;
  *   D-pad left        shooter servos: lock in place at Config.SHOOTER_SERVO_LOCK_POSITION (limp until pressed)
  *   D-pad up          shooter servos: move +0.05 and stay locked
  *   D-pad down        shooter servos: move -0.05 and stay locked
+ *   D-pad right       flower lever: toggle between 0 degrees (start) and 120 degrees
  *
  * NOTE: robot.update() is NOT called here, because it runs follower.update(), which is
  * Pedro's path-following loop and would fight manual motor power. Only vision is updated.
@@ -45,10 +46,12 @@ public class MainTeleOp extends LinearOpMode {
         telemetry.addData("Limelight found", robot.vision.isAvailable());
         telemetry.addData("Shooter Left found", robot.shooterServos.isLeftAvailable());
         telemetry.addData("Shooter Right found", robot.shooterServos.isRightAvailable());
+        telemetry.addData("Flower servo found", robot.flowerIntake.isAvailable());
         telemetry.addLine("Ready. Press START.");
         telemetry.update();
 
         waitForStart();
+        robot.flowerIntake.holdStart(); // flower lever starts locked at 0 degrees
 
         boolean lastA = false;
         boolean lastB = false;
@@ -101,6 +104,9 @@ public class MainTeleOp extends LinearOpMode {
                 // ---- Shooter servos: D-pad left = lock, up / down = move 0.05 and stay locked ----
                 robot.shooterServos.handleButtons(gamepad1.dpad_left, gamepad1.dpad_up, gamepad1.dpad_down);
 
+                // ---- Flower lever: D-pad right toggles between 0 and 120 degrees ----
+                robot.flowerIntake.handleButton(gamepad1.dpad_right);
+
                 // ----- Shooter ------
                 robot.shooter.update(gamepad1.circle);
                 // ---- Telemetry ----
@@ -120,6 +126,7 @@ public class MainTeleOp extends LinearOpMode {
                 telemetry.addData("Shooter speed (tps)", "%.0f / %.0f",
                         robot.shooter.getVelocity(), robot.shooter.getTargetVelocity());
                 telemetry.addData("Shooter at speed", robot.shooter.isAtSpeed());
+                telemetry.addData("Flower lever", "%.0f deg", robot.flowerIntake.getTargetDegrees());
                 telemetry.update();
             }
         } finally {

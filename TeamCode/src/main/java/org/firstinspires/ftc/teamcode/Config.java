@@ -94,4 +94,18 @@ public final class Config {
     // D-pad up / down moves the locked position by this much per press (servos stay locked).
     // If up moves the wrong way, make this negative.
     public static final double SHOOTER_SERVO_STEP = 0.05;
+
+    // ---------------- Flower Intake Lever (servo) ----------------
+    // Plugged into Control Hub SERVO PORT 2. In the Driver Station's Robot Configuration,
+    // set Control Hub > Servos > port 2 to "Servo" and name it exactly this:
+    public static final String FLOWER_SERVO_NAME = "FlowerIntakeServo";
+    // If the lever moves the wrong way, set this to true.
+    public static final boolean FLOWER_SERVO_REVERSED = false;
+    // Full travel of the servo in degrees (position 0.0 -> 1.0). A standard servo is 180.
+    // If yours is a 270 or 300 degree servo, change this so the angles below come out right.
+    public static final double FLOWER_SERVO_RANGE_DEGREES = 300;
+    // Starting position, locked as soon as Auto or TeleOp is started.
+    public static final double FLOWER_LEVER_START_DEGREES = 0;
+    // D-pad right (TeleOp) toggles the lever between the start position and this one.
+    public static final double FLOWER_LEVER_DOWN_DEGREES = 120;
 }

@@ -45,6 +45,7 @@ public abstract class BaseAuto extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
+        robot.flowerIntake.holdStart(); // flower lever starts locked at 0 degrees
         schedule(autoRoutine());
 
         try {

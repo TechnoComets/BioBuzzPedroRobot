@@ -5,6 +5,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerIntake;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterServos;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
@@ -25,6 +26,7 @@ public class Robot {
     public final Shooter shooter;
     public final Vision vision;
     public final ShooterServos shooterServos;
+    public final FlowerIntake flowerIntake;
 
     // While true, update() runs the transfer only when the shooter is at speed (see startShootFeed()).
     private boolean shootFeeding = false;
@@ -36,6 +38,7 @@ public class Robot {
         shooter = new Shooter(hardwareMap);
         vision = new Vision(hardwareMap);
         shooterServos = new ShooterServos(hardwareMap);
+        flowerIntake = new FlowerIntake(hardwareMap);
         vision.start();
     }
 
