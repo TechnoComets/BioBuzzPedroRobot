@@ -95,17 +95,14 @@ public final class Config {
     // If up moves the wrong way, make this negative.
     public static final double SHOOTER_SERVO_STEP = 0.05;
 
-    // ---------------- Flower Intake Lever (servo) ----------------
-    // Plugged into Control Hub SERVO PORT 2. In the Driver Station's Robot Configuration,
-    // set Control Hub > Servos > port 2 to "Servo" and name it exactly this:
+    // ---------------- Flower Intake Lever (Positional Servo) ----------------
+    // Plugged into Control Hub SERVO PORT 2. In Driver Station Configuration, set port 2 to "Servo":
     public static final String FLOWER_SERVO_NAME = "FlowerIntakeServo";
-    // If the lever moves the wrong way, set this to true.
     public static final boolean FLOWER_SERVO_REVERSED = false;
-    // Full travel of the servo in degrees (position 0.0 -> 1.0). A standard servo is 180.
-    // If yours is a 270 or 300 degree servo, change this so the angles below come out right.
-    public static final double FLOWER_SERVO_RANGE_DEGREES = 300;
-    // Starting position, locked as soon as Auto or TeleOp is started.
-    public static final double FLOWER_LEVER_START_DEGREES = 0;
-    // D-pad right (TeleOp) toggles the lever between the start position and this one.
-    public static final double FLOWER_LEVER_DOWN_DEGREES = 120;
+    // Total range of servo in degrees (0.0 to 1.0 position).
+    // For a goBILDA 5-turn servo: 5 turns x 360 = 1800 degrees total.
+    // (If using a standard 300-degree servo, change this to 300).
+    public static final double FLOWER_SERVO_RANGE_DEGREES = 1800;
+    public static final double FLOWER_LEVER_START_DEGREES = 0;       // Up / Start position (0 degrees)
+    public static final double FLOWER_LEVER_DOWN_DEGREES = 130;     // Down target position in degrees (e.g. 120 deg)
 }

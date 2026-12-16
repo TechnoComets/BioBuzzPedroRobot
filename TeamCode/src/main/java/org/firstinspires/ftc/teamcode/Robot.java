@@ -53,6 +53,7 @@ public class Robot {
         follower.update();
         vision.update();
         shooterServos.update();
+        flowerIntake.update();
 
         if (shootFeeding) {
             if (shooter.isReadyToFeed()) {

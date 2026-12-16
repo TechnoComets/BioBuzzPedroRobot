@@ -51,7 +51,6 @@ public class MainTeleOp extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
-        robot.flowerIntake.holdStart(); // flower lever starts locked at 0 degrees
 
         boolean lastA = false;
         boolean lastB = false;

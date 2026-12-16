@@ -6,14 +6,14 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.Config;
 
 /**
- * Flower intake lever: one servo that moves a lever between two locked angles.
+ * Flower intake lever (Positional Servo Subsystem):
+ * Moves a positional servo (e.g., goBILDA Torque Servo) to locked degree angles.
  *
  *   START = Config.FLOWER_LEVER_START_DEGREES  (0 degrees)
- *   DOWN  = Config.FLOWER_LEVER_DOWN_DEGREES   (120 degrees)
+ *   DOWN  = Config.FLOWER_LEVER_DOWN_DEGREES   (e.g., 120 degrees)
  *
- * Auto and TeleOp call holdStart() right after START so the lever begins locked at 0 degrees.
- * In TeleOp, D-pad right toggles between START and DOWN. The servo holds (locks) whichever
- * position it was last sent to.
+ * In TeleOp, D-pad right toggles between START and DOWN. The servo holds (locks)
+ * whichever position it was last sent to.
  */
 public class FlowerIntake {
     private final Servo servo;
@@ -26,8 +26,6 @@ public class FlowerIntake {
         if (servo != null && Config.FLOWER_SERVO_REVERSED) {
             servo.setDirection(Servo.Direction.REVERSE);
         }
-        // Intentionally NO setPosition() here: the servo stays still during INIT and only
-        // moves once holdStart() is called after START.
     }
 
     /** True if the servo was found in the Robot Configuration. */
@@ -35,19 +33,19 @@ public class FlowerIntake {
         return servo != null;
     }
 
-    /** Move to the starting position (0 degrees) and lock there. */
+    /** Move to the starting position (0 degrees) and hold there. */
     public void holdStart() {
         down = false;
         setDegrees(Config.FLOWER_LEVER_START_DEGREES);
     }
 
-    /** Move the lever down to 120 degrees and lock there. */
+    /** Move the lever down to the configured target angle and hold there. */
     public void holdDown() {
         down = true;
         setDegrees(Config.FLOWER_LEVER_DOWN_DEGREES);
     }
 
-    /** Switch between start (0) and down (120). */
+    /** Switch between start and down positions. */
     public void toggle() {
         if (down) {
             holdStart();
@@ -69,15 +67,20 @@ public class FlowerIntake {
         return down;
     }
 
-    /** The angle the lever is being held at, for telemetry. */
+    /** The target angle the lever is being held at, for telemetry. */
     public double getTargetDegrees() {
         return down ? Config.FLOWER_LEVER_DOWN_DEGREES : Config.FLOWER_LEVER_START_DEGREES;
     }
 
-    /** Converts degrees to a servo position (0.0 to 1.0) using the servo's full range. */
+    /** Converts degrees to a servo position (0.0 to 1.0) based on max range degrees. */
     private void setDegrees(double degrees) {
         if (servo == null) return;
         double position = degrees / Config.FLOWER_SERVO_RANGE_DEGREES;
         servo.setPosition(Math.max(0.0, Math.min(1.0, position)));
+    }
+
+    /** Optional per-loop update call. */
+    public void update() {
+        // Positional servo automatically holds its position once set.
     }
 }
