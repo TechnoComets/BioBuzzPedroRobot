@@ -105,6 +105,7 @@ public class MainTeleOp extends LinearOpMode {
 
                 // ---- Flower lever: D-pad right toggles between 0 and 120 degrees ----
                 robot.flowerIntake.handleButton(gamepad1.dpad_right);
+                robot.flowerIntake.update(); // keep the lever locked where it was last sent
 
                 // ----- Shooter ------
                 robot.shooter.update(gamepad1.circle);
@@ -125,7 +126,8 @@ public class MainTeleOp extends LinearOpMode {
                 telemetry.addData("Shooter speed (tps)", "%.0f / %.0f",
                         robot.shooter.getVelocity(), robot.shooter.getTargetVelocity());
                 telemetry.addData("Shooter at speed", robot.shooter.isAtSpeed());
-                telemetry.addData("Flower lever", "%.0f deg", robot.flowerIntake.getTargetDegrees());
+                telemetry.addData("Flower lever", "%.0f deg (%s)", robot.flowerIntake.getTargetDegrees(),
+                        robot.flowerIntake.isLocked() ? "locked" : "not moved yet");
                 telemetry.update();
             }
         } finally {

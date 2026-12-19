@@ -7,6 +7,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.Config;
 import org.firstinspires.ftc.teamcode.Robot;
 
 /**
@@ -42,9 +43,13 @@ public abstract class BaseAuto extends LinearOpMode {
         telemetry.addData("Limelight found", robot.vision.isAvailable());
         telemetry.addData("Transfer found", robot.transfer.isAvailable());
         telemetry.addData("Shooter found", robot.shooter.isAvailable());
+        telemetry.addData("Flower servo found", robot.flowerIntake.isAvailable());
         telemetry.update();
 
         waitForStart();
+        // Flower lever: lock at Config.FLOWER_LEVER_AUTO_DEGREES (130) for the whole auto.
+        // robot.update() re-sends this position every loop so it stays locked.
+        robot.flowerIntake.holdAt(Config.FLOWER_LEVER_AUTO_DEGREES);
         schedule(autoRoutine());
 
         try {
@@ -58,6 +63,8 @@ public abstract class BaseAuto extends LinearOpMode {
                 telemetry.addData("x", robot.follower.pose().x());
                 telemetry.addData("y", robot.follower.pose().y());
                 telemetry.addData("heading", robot.follower.pose().heading());
+                telemetry.addData("Flower lever", "%.0f deg (%s)", robot.flowerIntake.getTargetDegrees(),
+                        robot.flowerIntake.isLocked() ? "locked" : "not moved yet");
                 telemetry.addData("Shooter servos locked", robot.shooterServos.isLocked());
                 telemetry.addData("Shooter servo position", "%.2f", robot.shooterServos.getLockPosition());
                 telemetry.addData("Shooter servo last change", robot.shooterServos.getLastChange());

@@ -105,4 +105,6 @@ public final class Config {
     public static final double FLOWER_SERVO_RANGE_DEGREES = 1800;
     public static final double FLOWER_LEVER_START_DEGREES = 5;       // Up / Start position (0 degrees)
     public static final double FLOWER_LEVER_DOWN_DEGREES = 120;     // Down target position in degrees (e.g. 120 deg)
+    // Autonomous (CornerAuto and FrontAuto): lever is locked here for the whole auto.
+    public static final double FLOWER_LEVER_AUTO_DEGREES = 130;
 }
