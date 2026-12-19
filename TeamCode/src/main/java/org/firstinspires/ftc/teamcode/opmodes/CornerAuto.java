@@ -46,7 +46,7 @@ public class CornerAuto extends BaseAuto {
                 waitMs(SHOOTER_WARMUP_MS),
 
                 // ---- 5 s after path 1 (same time as before): start intake + transfer ----
-                // Transfer only feeds while the shooter is at speed, pausing after each shot until it recovers.
+                // Intake and transfer run nonstop until the stop step below.
                 instant(() -> robot.startShootFeed()),
 
                 // ---- After 3 s of intake + transfer, stop shooter, intake and transfer together ----

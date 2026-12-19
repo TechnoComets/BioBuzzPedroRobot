@@ -28,7 +28,7 @@ public class Robot {
     public final ShooterServos shooterServos;
     public final FlowerIntake flowerIntake;
 
-    // While true, update() runs the transfer only when the shooter is at speed (see startShootFeed()).
+    // While true, update() keeps the transfer running nonstop (see startShootFeed()).
     private boolean shootFeeding = false;
 
     public Robot(HardwareMap hardwareMap) {
@@ -56,22 +56,18 @@ public class Robot {
         flowerIntake.update();
 
         if (shootFeeding) {
-            if (shooter.isReadyToFeed()) {
-                transfer.feed();
-            } else {
-                transfer.stop();
-            }
+            transfer.feed(); // run nonstop while shooting (no pausing for shooter speed)
         }
     }
 
     /**
-     * Start shooting (used by the autos): runs the intake, and the transfer feeds pollen whenever
-     * the shooter is at speed. After each shot slows the wheel, the transfer pauses until it recovers.
-     * Needs update() to be called every loop (BaseAuto does this).
+     * Start shooting (used by the autos): runs the intake and the transfer nonstop until
+     * stopShootFeed() is called.
      */
     public void startShootFeed() {
         shootFeeding = true;
         intake.run();
+        transfer.feed();
     }
 
     /** Stop shooting: stops the intake and transfer (the shooter keeps whatever it was doing). */
