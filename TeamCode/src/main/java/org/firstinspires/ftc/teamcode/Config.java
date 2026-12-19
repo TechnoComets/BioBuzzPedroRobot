@@ -103,6 +103,6 @@ public final class Config {
     // For a goBILDA 5-turn servo: 5 turns x 360 = 1800 degrees total.
     // (If using a standard 300-degree servo, change this to 300).
     public static final double FLOWER_SERVO_RANGE_DEGREES = 1800;
-    public static final double FLOWER_LEVER_START_DEGREES = 0;       // Up / Start position (0 degrees)
-    public static final double FLOWER_LEVER_DOWN_DEGREES = 130;     // Down target position in degrees (e.g. 120 deg)
+    public static final double FLOWER_LEVER_START_DEGREES = 5;       // Up / Start position (0 degrees)
+    public static final double FLOWER_LEVER_DOWN_DEGREES = 120;     // Down target position in degrees (e.g. 120 deg)
 }
